@@ -27,10 +27,10 @@ pnpm build
 3. `Source` 选择 `GitHub Actions`。
 4. 推送到默认分支后，`Actions` 会自动构建并部署。
 
-VitePress 的 `base` 已按 `GITHUB_REPOSITORY` 自动处理：
+VitePress 在部署时读取 GitHub Pages 的基础路径：
 
 - 本地预览时使用 `/`
-- GitHub Actions 构建时自动切到 `/<repo-name>/`
+- GitHub Pages 默认项目地址使用 `/<repo-name>/`，自定义域使用 `/`
 
 ## 内容入口
 

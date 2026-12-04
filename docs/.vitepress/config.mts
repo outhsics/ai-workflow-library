@@ -2,12 +2,18 @@ import { defineConfig } from 'vitepress'
 
 const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1]
 const isGitHubActions = process.env.GITHUB_ACTIONS === 'true'
+const pagesBasePath = process.env.GITHUB_PAGES_BASE_PATH
+// Pages 的自定义域使用空基础路径，默认仓库地址则继续使用仓库名作为前缀。
+const normalizedPagesBase = pagesBasePath?.replace(/^\/+|\/+$/g, '')
+const base = normalizedPagesBase === undefined
+  ? (isGitHubActions && repoName ? `/${repoName}/` : '/')
+  : normalizedPagesBase ? `/${normalizedPagesBase}/` : '/'
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Terre Tools',
   description: '一个持续进化的 AI 工具库、工作流档案和个人技术写作站点。',
-  base: isGitHubActions && repoName ? `/${repoName}/` : '/',
+  base,
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
