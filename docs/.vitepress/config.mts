@@ -11,14 +11,14 @@ const base = normalizedPagesBase === undefined
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'Terre Tools',
+  title: 'ourship Tools',
   description: '一个持续进化的 AI 工具库、工作流档案和个人技术写作站点。',
   base,
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
     logo: '/mark.svg',
-    siteTitle: 'Terre Tools',
+    siteTitle: 'ourship Tools',
     nav: [
       { text: '首页', link: '/' },
       { text: '工具栈', link: '/stack/' },
@@ -77,7 +77,7 @@ export default defineConfig({
     ],
     footer: {
       message: 'Built with VitePress and shipped through GitHub Pages.',
-      copyright: 'Copyright © 2026 Terre'
+      copyright: 'Copyright © 2026 ourship'
     },
     search: {
       provider: 'local'
